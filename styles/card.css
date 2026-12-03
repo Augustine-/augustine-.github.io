@@ -268,8 +268,9 @@ html:not(.gl) .gloss-rule { border-bottom: 1px solid var(--ink); }
     font-size: calc(var(--fs) * 2.42);
     font-style: italic;
 }
-/* Two rows, work links over where I post, set as three equal columns (1fr each, so all as
-   wide as the longest word) with every word centred in its column and the dots between. */
+/* Two rows, work links over where I post. The lower row is three equal columns (1fr each,
+   so all as wide as the longest word) with every word centred in its column and the dots
+   between; the upper row is a pair, its dot on the centre line. */
 .contacts {
     display: none;
     grid-template-columns: 1fr auto 1fr auto 1fr;
@@ -280,6 +281,15 @@ html:not(.gl) .gloss-rule { border-bottom: 1px solid var(--ink); }
     font-size: calc(var(--fs) * 2.42);
     letter-spacing: 0.03em;
 }
+.contacts .pair {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: baseline;
+    column-gap: inherit;
+}
+.contacts .pair > :first-child { justify-self: end; }
+.contacts .pair > :last-child { justify-self: start; }
 .face.open .contacts { display: grid; }
 .face.open .links-toggle { display: none; }
 .note {
